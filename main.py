@@ -323,6 +323,15 @@ def get_save_paths(
                 final_filename += file_suffix
             save_meta.append((final_filename, c_file["path"]))
 
+    elif handler_name == "raw" and containers and all(
+        len(c["files"]) == 1 and c["files"][0]["name"] == "Data" for c in containers
+    ):
+        # Game not in games.json, but every container holds a single file called "Data".
+        # This is how Unreal Engine games save on Game Pass; the Steam/Epic versions keep the
+        # same file as <slot name>.sav, so export it that way.
+        for container in containers:
+            save_meta.append((f"{container['name']}.sav", container["files"][0]["path"]))
+
     elif handler_name in ("1cnf-folder", "raw"):
         # "raw" is used for games that are not in games.json: everything is exported
         # as-is, one folder per container, so nothing is lost even if the layout is unknown.

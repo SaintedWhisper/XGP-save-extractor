@@ -81,6 +81,7 @@ Legend: ✅ Confirmed working, ❔ Unconfirmed, - Not available in the store
 | State of Decay 2 | ✅ | ❔ |
 | Totally Accurate Battle Simulator | ✅ | - |
 | Trials of Mana | ✅ | ❔ |
+| Valor Mortis | ❔ | ❔ |
 | Wo Long: Fallen Dynasty | ❔ | - |
 | Yakuza 0 | ✅ | - |
 

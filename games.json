@@ -339,6 +339,14 @@
             "handler": "1c1f"
         },
         {
+            "name": "Valor Mortis",
+            "package": "LyricalGamesLLC.ValorMortis_72fag5ekhk96y",
+            "handler": "1c1f",
+            "handler_args": {
+                "suffix": ".sav"
+            }
+        },
+        {
             "name": "Indiana Jones and the Great Circle",
             "package": "BethesdaSoftworks.ProjectRelic_3275kfvn8vcwc",
             "handler": "1c1f",
