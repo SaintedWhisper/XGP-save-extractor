@@ -3,6 +3,7 @@ import json
 import os
 import struct
 import sys
+import re
 import tempfile
 import traceback
 import uuid
@@ -503,6 +504,73 @@ def get_save_paths(
                 out_f.write(file["datas"]["$values"][0])
 
             save_meta.append((fname, fpath))
+
+    elif handler_name == "silk":
+        # Hollow Knight: Silksong. Save/shared containers map to the save root,
+        # "restore" containers map to Restore_PointsN folders, the rest keep their folder name.
+        for container in containers:
+            folder_name: str = container["name"]
+            for file in container["files"]:
+                fname = file["name"]
+                lower = folder_name.lower()
+                if "shared" in lower or "save" in lower:
+                    zip_fname = fname
+                elif "restore" in lower:
+                    num = re.search(r"\d+", folder_name)
+                    suffix = int(num.group()) if num else 0
+                    zip_fname = f"Restore_Points{suffix}/{fname}"
+                else:
+                    zip_fname = f"{folder_name}/{fname}"
+                save_meta.append((zip_fname, file["path"]))
+
+    elif handler_name == "metaphor-refantazio":
+        # 1c1f, but files need to match the "save0000.sav" format. "system.sav" contains game settings.
+        for container in containers:
+            if container["name"].startswith("System"):
+                fname = "system.sav"
+            else:
+                fname = f"{container['name'].replace('SaveData', 'save')}.sav"
+            save_meta.append((fname, container["files"][0]["path"]))
+
+    elif handler_name == "fallout4":
+        # Fallout 4 uses Bethesda's chunked WGS format: each Saves/<slot>.fos container holds
+        # a "toc" plus ChunkDataN files. Rebuild each slot into a single .fos file.
+        pad_str = "padding\0" * 2
+        temp_folder = Path(temp_dir.name) / "Fallout4"
+        temp_folder.mkdir(exist_ok=True)
+        for container in containers:
+            path = PurePath(container["name"])
+            if path.parent.name != "Saves":
+                continue
+            names = [f["name"] for f in container["files"]]
+            if "toc" not in names:
+                continue
+            parts = {}
+            for file in container["files"]:
+                name = file["name"]
+                if name.startswith("ChunkData"):
+                    parts[int(name.removeprefix("ChunkData"))] = file["path"]
+            if not parts:
+                continue
+            fos_path = temp_folder / path.name
+            with fos_path.open("wb") as fos_f:
+                for _, part_path in sorted(parts.items()):
+                    with open(part_path, "rb") as part_f:
+                        size = fos_f.write(part_f.read())
+                    pad = 16 - (size % 16)
+                    if pad != 16:
+                        fos_f.write(pad_str[:pad].encode("ascii"))
+            save_meta.append((path.name, fos_path))
+
+    elif handler_name == "balatro":
+        # Each container is a folder, except "common" which maps to the save root
+        # (Steam keeps settings.jkr directly in %AppData%\Balatro\).
+        for container in containers:
+            folder_name: str = container["name"]
+            for file in container["files"]:
+                fname = file["name"]
+                zip_fname = fname if folder_name == "common" else f"{folder_name}/{fname}"
+                save_meta.append((zip_fname, file["path"]))
 
     else:
         raise Exception('Unsupported XGP app "%s"' % store_pkg_name)

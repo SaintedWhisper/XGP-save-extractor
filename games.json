@@ -306,6 +306,120 @@
             "name": "One Lonely Outpost",
             "package": "FreedomGames.OneLonelyOutpostGame_0c9x75n11d8wg",
             "handler": "one-lonely-outpost"
+        },
+        // ---- Added 2026 (collected from community pull requests on Z1ni/XGP-save-extractor) ----
+        // 1c1f
+        {
+            "name": "Lords of the Fallen",
+            "package": "CIGamesS.A.LordsoftheFallen-PC_9609msxhzdsvj",
+            "handler": "1c1f",
+            "handler_args": {
+                "suffix": ".sav"
+            }
+        },
+        {
+            "name": "Rematch",
+            "package": "SLOCLAP.ProjectRuntime_cse8z5zpmcvkt",
+            "handler": "1c1f",
+            "handler_args": {
+                "suffix": ".sav"
+            }
+        },
+        {
+            "name": "Sifu",
+            "package": "SLOCLAP.Sifu_cse8z5zpmcvkt",
+            "handler": "1c1f",
+            "handler_args": {
+                "suffix": ".sav"
+            }
+        },
+        {
+            "name": "Railroads Online",
+            "package": "astragonSoftwareGmbH.RailroadsOnline_gq6wh0enzmg8j",
+            "handler": "1c1f"
+        },
+        {
+            "name": "Indiana Jones and the Great Circle",
+            "package": "BethesdaSoftworks.ProjectRelic_3275kfvn8vcwc",
+            "handler": "1c1f",
+            "handler_args": {
+                "suffix": ".sav"
+            }
+        },
+        // 1cnf
+        {
+            "name": "Citizen Sleeper 2: Starward Vector",
+            "package": "SurpriseAttackPtyLtd.CitizenSleeper2StarwardVector_8k24hnfn3vvj0",
+            "handler": "1cnf"
+        },
+        {
+            "name": "Chants of Sennaar",
+            "package": "FocusHomeInteractiveSA.ChantsofSennaar-Windows_4hny5m903y3g0",
+            "handler": "1cnf"
+        },
+        {
+            "name": "Avowed",
+            "package": "Microsoft.Avowed_8wekyb3d8bbwe",
+            "handler": "1cnf",
+            "handler_args": {
+                "suffix": ".sav"
+            }
+        },
+        // 1cnf-folder
+        {
+            "name": "Doom: The Dark Ages",
+            "package": "BethesdaSoftworks.ProjectTitan_3275kfvn8vcwc",
+            "handler": "1cnf-folder"
+        },
+        {
+            "name": "Kingdom Come: Deliverance II",
+            "package": "DeepSilver.77536C3FE941_hmv7qcest37me",
+            "handler": "1cnf-folder"
+        },
+        {
+            "name": "Dungeons of Hinterberg",
+            "package": "CurveDigital.DungeonsOfHinterberg_1ezqdnbhnc70m",
+            "handler": "1cnf-folder"
+        },
+        {
+            "name": "Phoenix Point",
+            "package": "SnapshotGames.PhoenixPoint_xxvrk32m0sthm",
+            "handler": "1cnf-folder"
+        },
+        {
+            "name": "The Outer Worlds 2",
+            "package": "Microsoft.OE-Arkansas_8wekyb3d8bbwe",
+            "handler": "1cnf-folder"
+        },
+        // Blue Prince (same layout as Coral Island)
+        {
+            "name": "Blue Prince",
+            "package": "RawFury.BluePrince_9s0pnehqffj7t",
+            "handler": "coral-island"
+        },
+        // Hollow Knight: Silksong
+        {
+            "name": "Hollow Knight: Silksong",
+            "package": "TeamCherry.HollowKnightSilksong_y4jvztpgccj42",
+            "handler": "silk"
+        },
+        // Metaphor: ReFantazio
+        {
+            "name": "Metaphor: ReFantazio",
+            "package": "SEGAofAmericaInc.Pae22b02y_s751p9cej88mt",
+            "handler": "metaphor-refantazio"
+        },
+        // Fallout 4
+        {
+            "name": "Fallout 4",
+            "package": "BethesdaSoftworks.Fallout4-CoreGame_3275kfvn8vcwc",
+            "handler": "fallout4"
+        },
+        // Balatro
+        {
+            "name": "Balatro",
+            "package": "PlayStack.Balatro_3wcqaesafpzfy",
+            "handler": "balatro"
         }
     ]
 }

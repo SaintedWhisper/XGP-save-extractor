@@ -17,45 +17,63 @@ Legend: ✅ Confirmed working, ❔ Unconfirmed, - Not available in the store
 
 | Game | Tested w/ Steam | Tested w/ Epic |
 |-|-|-|
+| The Alters | ✅ | ❔ |
 | Arcade Paradise | ✅ | ✅ |
 | Atomic Heart | ✅ | - |
+| Avowed | ❔ | ❔ |
+| Balatro | ✅ | ❔ |
+| Blue Prince | ❔ | ❔ |
 | The Callisto Protocol | ✅ | - |
 | Celeste | ❔ | ❔ |
 | Chained Echoes | ❔ | ❔ |
+| Chants of Sennaar | ✅ | ❔ |
 | Chorus | ✅ | ❔ |
+| Citizen Sleeper 2: Starward Vector | ❔ | ❔ |
+| Clair Obscur: Expedition 33 | ✅ | - |
 | Control | ❔ | ✅ |
 | Coral Island | ✅ | - |
-| Clair Obscur: Expedition 33 | ✅ | - |
 | Cricket 24 | ✅ | - |
 | Doom Eternal | ✅ | ? |
+| Doom: The Dark Ages | ✅ | ❔ |
+| Dungeons of Hinterberg | ✅ | ❔ |
+| Fallout 4 | ✅ | - |
 | Final Fantasy XV | ✅ | - |
 | Forza Horizon 5 | ✅ | - |
 | Fuga: Melodies of Steel 2 | ❔ | ❔ |
 | Hades | ✅ | ❔ |
-| High on Life | ✅ | ❔ |
 | Hi-Fi RUSH | ✅ | ❔ |
+| High on Life | ✅ | ❔ |
+| Hollow Knight: Silksong | ✅ | ❔ |
 | Hypnospace Outlaw | ✅ | ❔ |
+| Indiana Jones and the Great Circle | ❔ | ❔ |
 | Just Cause 4 | ❔ | ❔ |
+| Kingdom Come: Deliverance II | ✅ | ❔ |
 | Lies of P | ✅ | - |
+| Lords of the Fallen | ❔ | ❔ |
 | Manor Lords | ✅ | ❔ |
 | Mechwarrior 5 Clans | ✅ | ❔ |
+| Metaphor: ReFantazio | ✅ | ❔ |
 | Monster Train | ✅ | - |
 | Ninja Gaiden Sigma | ✅ | - |
 | Oblivion Remastered | ✅ | ❔ |
 | Octopath Traveller | ❔ | ❔ |
 | One Lonely Outpost | ✅ | ❔ |
+| The Outer Worlds 2 | ❔ | ❔ |
 | Palworld | ✅ | - |
 | Persona 5 Royal | ✅ | - |
 | Persona 5 Tactica | ✅ | - |
+| Phoenix Point | ✅ | - |
+| Railroads Online | ❔ | ❔ |
 | Railway Empire 2 | ❔ | ❔ |
+| Rematch | ❔ | ❔ |
 | Remnant 2 | ✅ | ❔ |
 | Remnant: From the Ashes | ❔ | ❔ |
 | Sea of Stars | ✅ | ❔ |
+| Sifu | ❔ | ❔ |
 | Solar Ash | ✅ | ❔ |
 | SpiderHeck | ✅ | ❔ |
 | Starfield | ✅ | - |
 | State of Decay 2 | ✅ | ❔ |
-| The Alters | ✅ | ❔ |
 | Totally Accurate Battle Simulator | ✅ | - |
 | Trials of Mana | ✅ | ❔ |
 | Wo Long: Fallen Dynasty | ❔ | - |
