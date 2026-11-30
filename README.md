@@ -10,6 +10,11 @@ In most cases the files in the ZIP can be copied to the save directory of the St
 >
 > Check the [incompatible game list](#incompatible-games) below and search the issues for a duplicate before creating a new one.
 
+## Other Game Pass games
+The script also scans for **every other Game Pass game that has save files** on your PC, even if it isn't in the list below. Those saves are exported as-is into a ZIP whose name starts with `UNSUPPORTED_`, one folder per Xbox save container. They are not converted, so the files may need renaming or moving to work with the Steam/Epic version, and some won't work at all. Check [PCGamingWiki](https://www.pcgamingwiki.com/) for the Steam save location.
+
+If one of these works for you, open an issue with the game's name and the `Package:` line the script prints, so it can be added properly.
+
 ## Supported games
 If you migrate a save to Steam/Epic version that's listed with ❔ below, please open an issue and confirm whether it worked, so the table can be updated.
 

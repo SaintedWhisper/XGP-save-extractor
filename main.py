@@ -58,6 +58,45 @@ def discover_games(supported_games: Dict[str, Any]) -> List[str]:
     return found_games
 
 
+def guess_game_name(pkg_name: str) -> str:
+    # "TeamCherry.HollowKnightSilksong_y4jvztpgccj42" -> "Hollow Knight Silksong"
+    family = pkg_name.rsplit("_", 1)[0]
+    base = family.split(".", 1)[1] if "." in family else family
+    base = re.sub(r"[-_.]+", " ", base)
+    base = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", base).strip()
+    # Fall back to the full name when the readable part is just an ID
+    if not base or re.fullmatch(r"[0-9A-F ]+", base):
+        return family
+    return base
+
+
+def discover_unlisted_games(supported_games: Dict[str, Any]) -> List[str]:
+    """Find every other Game Pass package on this PC that has Xbox cloud save data."""
+    found = []
+    if not packages_root.is_dir():
+        return found
+    for pkg_path in sorted(packages_root.iterdir(), key=lambda p: p.name.lower()):
+        try:
+            if pkg_path.name in supported_games or not pkg_path.is_dir():
+                continue
+            wgs_dir = pkg_path / "SystemAppData" / "wgs"
+            if not wgs_dir.is_dir():
+                continue
+            has_user_dir = any(
+                e.is_dir()
+                and e.name != "t"
+                and "backup" not in e.name
+                and len(e.name.split("_")) == 2
+                and (e / "containers.index").exists()
+                for e in wgs_dir.iterdir()
+            )
+            if has_user_dir:
+                found.append(pkg_path.name)
+        except OSError:
+            continue
+    return found
+
+
 def read_utf16_str(f, str_len=None) -> str:
     if not str_len:
         str_len = struct.unpack("<i", f.read(4))[0]
@@ -95,7 +134,7 @@ def get_xbox_user_name(user_id: int) -> str | None:
         return None
 
 
-def find_user_containers(pkg_name: str) -> List[Tuple[int | str, Path]]:
+def find_user_containers(pkg_name: str, quiet: bool = False) -> List[Tuple[int | str, Path]]:
     # Find container dir
     wgs_dir = packages_root / pkg_name / "SystemAppData/wgs"
     if not wgs_dir.is_dir():
@@ -114,7 +153,7 @@ def find_user_containers(pkg_name: str) -> List[Tuple[int | str, Path]]:
         if len(entry.name.split("_")) == 2:
             valid_user_dirs.append(entry)
 
-    if has_backups:
+    if has_backups and not quiet:
         print("  !! The save directory contains backups !!")
         print("     This script will currently skip backups made by the Xbox app.")
         print("     Press enter to continue.")
@@ -284,7 +323,9 @@ def get_save_paths(
                 final_filename += file_suffix
             save_meta.append((final_filename, c_file["path"]))
 
-    elif handler_name == "1cnf-folder":
+    elif handler_name in ("1cnf-folder", "raw"):
+        # "raw" is used for games that are not in games.json: everything is exported
+        # as-is, one folder per container, so nothing is lost even if the layout is unknown.
         # Each container represents one folder
         for container in containers:
             folder_name: str = container["name"]
@@ -593,20 +634,43 @@ def main():
     # Discover supported games
     found_games = discover_games(games)
 
-    if len(found_games) == 0:
-        print("No supported games installed")
+    # Discover every other Game Pass game that has saves on this PC
+    unlisted_games = discover_unlisted_games(games)
+    for package_name in unlisted_games:
+        games[package_name] = {
+            "name": guess_game_name(package_name),
+            "handler": "raw",
+            "handler_args": {},
+            "unlisted": True,
+        }
+
+    if len(found_games) == 0 and len(unlisted_games) == 0:
+        print("No Game Pass games with save files found")
         print()
         print("Press enter to quit")
         input()
         sys.exit(1)
 
-    print("Installed supported games:")
-    for package_name in found_games:
+    if found_games:
+        print("Installed supported games:")
+
+    for package_name in found_games + unlisted_games:
         name: str = games[package_name]["name"]
+        unlisted = games[package_name].get("unlisted", False)
+
+        if unlisted and package_name == unlisted_games[0]:
+            print()
+            print("Other Game Pass games with saves (not officially supported yet):")
+            print("  These are exported as-is. The files may need renaming or")
+            print("  may not work with the Steam/Epic version. Check PCGamingWiki.")
+            print()
+
         print("- %s" % name)
+        if unlisted:
+            print(f"  Package: {package_name}")
 
         try:
-            user_containers = find_user_containers(package_name)
+            user_containers = find_user_containers(package_name, quiet=unlisted)
             if len(user_containers) == 0:
                 print(
                     "  No containers for the game, maybe the game is not installed anymore"
@@ -617,6 +681,9 @@ def main():
             for xbox_username_or_id, container_dir in user_containers:
                 read_result = read_user_containers(container_dir)
                 store_pkg_name, containers = read_result
+                if store_pkg_name not in games:
+                    # The index can name the package slightly differently; reuse this entry
+                    games[store_pkg_name] = games[package_name]
 
                 # Create tempfile directory
                 # Some save files need this, as we need to create files that do not exist in the XGP save data
@@ -639,8 +706,11 @@ def main():
                     .lower()
                 )
                 timestamp = datetime.now().strftime("%Y-%m-%d_%H_%M_%S")
-                zip_name = "{}_{}_{}.zip".format(
-                    formatted_game_name, xbox_username_or_id, timestamp
+                zip_name = "{}{}_{}_{}.zip".format(
+                    "UNSUPPORTED_" if unlisted else "",
+                    formatted_game_name,
+                    xbox_username_or_id,
+                    timestamp,
                 )
                 with zipfile.ZipFile(zip_name, "x", zipfile.ZIP_DEFLATED) as save_zip:
                     for file_name, file_path in save_paths:
